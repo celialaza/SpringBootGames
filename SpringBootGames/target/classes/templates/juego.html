@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del Juego</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div style="text-align: center; margin-top: 10px;"></div>
+<h1 class="titulo-gigante">JUEGOS</h1>
+
+<div class="menu-filtros">
+    <a href="/" class="btn-filtro">TODOS</a>
+    <a href="/?plataforma=Nintendo Switch" class="btn-filtro">NINTENDO SWITCH</a>
+    <a href="/?plataforma=PlayStation 4" class="btn-filtro">PLAYSTATION 4</a>
+    <a href="/?plataforma=PC" class="btn-filtro">PC</a>
+    <a href="/?plataforma=PlayStation 5" class="btn-filtro">PLAYSTATION 5</a>
+    <a href="/?plataforma=Xbox Series X" class="btn-filtro">XBOX SERIES X</a>
+    <a href="/?plataforma=Nintendo 64" class="btn-filtro">NINTENDO 64</a>
+    <a href="/?plataforma=PlayStation" class="btn-filtro">PLAYSTATION</a>
+    <a href="/?plataforma=Super Nintendo" class="btn-filtro">SUPER NINTENDO</a>
+    <a href="/?plataforma=Sega Genesis" class="btn-filtro">SEGA GENESIS</a>
+    <a href="/?plataforma=Play" class="btn-filtro">PLAY</a>
+</div>
+
+<div class="ficha-detalle juego-card"
+     th:if="${juego != null}"
+     style="height: auto; width: 100%; max-width: 800px; cursor: default; transform: none; display: block;">
+
+    <div class="detalle-superior">
+        <div class="detalle-img-container">
+            <img th:src="'https://picsum.photos/seed/' + ${juego.id} + '/400/400'"
+                 class="detalle-img" alt="Portada">
+        </div>
+
+        <div class="detalle-info">
+            <h2 th:text="${juego.title}" style="color: #ffcc00; margin-top: 0;">Título</h2>
+
+            <div class="detalle-dato">
+                <span class="etiqueta-dato">Plataforma:</span>
+                <span th:text="${juego.platform}">Plataforma</span>
+            </div>
+
+            <div class="detalle-dato">
+                <span class="etiqueta-dato">Año:</span>
+                <span th:text="${juego.year}">Año</span>
+            </div>
+
+            <div class="detalle-dato">
+                <small style="color: #666;">ID Ref: <span th:text="${juego.id}">0</span></small>
+            </div>
+        </div>
+    </div>
+
+    <div class="detalle-descripcion-box">
+        <h3 style="margin-top:0; color: #ff0055; font-size: 1rem;">SINOPSIS</h3>
+        <p th:text="${juego.description}">Descripción...</p>
+    </div>
+
+    <div class="contenedor-boton">
+        <a href="/" class="btn-volver">Volver al listado</a>
+    </div>
+
+    <div class="footer-autor">Realizado por Celia Laza</div>
+</div>
+
+<div th:unless="${juego != null}" style="text-align: center; color: white;">
+    <h2>¡Ups! No se ha encontrado ese juego.</h2>
+    <a href="/" class="btn-volver">Volver al inicio</a>
+</div>
+
+</body>
+</html>

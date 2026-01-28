@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Juegos</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div style="text-align: center; margin-top: 10px;">
+
+</div>
+
+<h1 class="titulo-gigante">JUEGOS</h1>
+
+<div id="contenedor-filtros" class="menu-filtros"></div>
+
+<div class="contenedor-grid">
+
+    <a th:each="g : ${games}"
+       th:href="@{'/games/' + ${g.id}}"
+       class="juego-card"
+       th:data-platform="${g.platform}"
+       th:style="'background-image: url(https://picsum.photos/seed/' + ${g.id} + '/400/300);'">
+
+        <span class="titulo-juego-texto" th:text="${g.title}">TÍTULO</span>
+
+    </a>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const juegos = document.querySelectorAll('.juego-card');
+        const contenedorFiltros = document.getElementById('contenedor-filtros');
+
+        // 1. Detectar plataformas
+        const plataformas = new Set();
+        juegos.forEach(juego => {
+            const plat = juego.getAttribute('data-platform');
+            plataformas.add(plat && plat.trim() !== '' ? plat : 'Otros');
+        });
+
+        // 2. Crear botones
+        crearBoton('TODOS', 'all', true);
+        plataformas.forEach(plat => crearBoton(plat, plat, false));
+
+        // Función auxiliar
+        function crearBoton(texto, filtro, esActivoInicial) {
+            const btn = document.createElement('button');
+            btn.textContent = texto;
+            btn.className = 'btn-filtro'; // Usa la clase del CSS externo
+            if (esActivoInicial) btn.classList.add('activo');
+
+            btn.onclick = () => {
+                document.querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('activo'));
+                btn.classList.add('activo');
+
+                juegos.forEach(juego => {
+                    const platJuego = juego.getAttribute('data-platform') || 'Otros';
+                    if (filtro === 'all' || platJuego === filtro) {
+                        juego.style.display = 'flex'; // Mantiene el diseño flex de la tarjeta
+                    } else {
+                        juego.style.display = 'none';
+                    }
+                });
+            };
+            contenedorFiltros.appendChild(btn);
+        }
+
+// 3. Leer si venimos de la página de detalle con un filtro
+        const params = new URLSearchParams(window.location.search);
+        const plataformaSeleccionada = params.get('plataforma');
+
+        if (plataformaSeleccionada) {
+            // Buscamos el botón que tenga ese texto y forzamos el click
+            const botones = document.querySelectorAll('.btn-filtro');
+            botones.forEach(btn => {
+                if (btn.textContent.trim() === plataformaSeleccionada) {
+                    btn.click(); // ¡Clic automático!
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

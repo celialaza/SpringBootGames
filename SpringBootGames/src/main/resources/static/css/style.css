@@ -1,0 +1,252 @@
+/* --- CONFIGURACIÓN BASE --- */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #121212; /* Fondo oscuro */
+    color: #e0e0e0;
+    margin: 0;
+    padding: 20px;
+}
+
+/* --- HEADER GIGANTE --- */
+.titulo-gigante {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 30px 0 20px 0;
+    background: linear-gradient(45deg, #ffcc00, #ff0055);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #ffcc00;
+}
+
+/* --- MENÚ DE FILTROS --- */
+.menu-filtros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.btn-filtro {
+    background-color: transparent;
+    border: 2px solid #444;
+    color: #aaa;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-filtro:hover {
+    border-color: #fff;
+    color: white;
+}
+
+.btn-filtro.activo {
+    background-color: #ffcc00;
+    border-color: #ffcc00;
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+/* --- LA CUADRÍCULA (GRID) --- */
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- TARJETA DE JUEGO (LISTADO) --- */
+.juego-card {
+    position: relative;
+    height: 180px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #333;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* Overlay oscuro para tarjetas del listado */
+.juego-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+    transition: background 0.3s ease;
+}
+
+.titulo-juego-texto {
+    position: relative;
+    z-index: 2;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+/* EFECTOS HOVER (SOLO PARA EL LISTADO) */
+.juego-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+    border-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.juego-card:hover::before {
+    background: rgba(255, 0, 85, 0.4);
+}
+
+
+/* =========================================
+   --- VISTA DETALLE (FICHA DEL JUEGO) ---
+   ========================================= */
+
+.ficha-detalle {
+    background-color: #222;
+    border: 2px solid #444;
+    border-radius: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    color: white;
+}
+
+.detalle-superior {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.detalle-img-container {
+    flex: 1;
+    max-width: 300px;
+}
+
+.detalle-img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #555;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+}
+
+.detalle-info {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detalle-info h2 {
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    color: #ffcc00;
+}
+
+.detalle-dato {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #ccc;
+}
+
+.etiqueta-dato {
+    font-weight: bold;
+    color: #ff0055;
+    margin-right: 5px;
+}
+
+.detalle-descripcion-box {
+    border: 1px solid #555;
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.contenedor-boton {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.btn-volver {
+    display: inline-block;
+    padding: 12px 40px;
+    border: 2px solid #ffcc00;
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    /* Aseguramos que el botón esté por encima de cualquier overlay */
+    position: relative;
+    z-index: 10;
+}
+
+.btn-volver:hover {
+    background-color: #ffcc00;
+    color: black;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+}
+
+.footer-autor {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .detalle-superior {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* ========================================================
+   --- OVERRIDES / ANULACIONES PARA EL DETALLE ---
+   Esto es lo nuevo. Anula el efecto de la clase .juego-card
+   SOLO cuando se usa dentro de la ficha de detalle.
+   ======================================================== */
+
+/* 1. Evitar que la ficha detalle se mueva o cambie el cursor */
+.ficha-detalle.juego-card:hover {
+    transform: none !important;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5) !important; /* Mantiene la sombra original del detalle */
+    border-color: #444 !important; /* Mantiene el borde original del detalle */
+    cursor: default !important;
+}
+
+/* 2. Eliminar el overlay oscuro/rosa que tapaba el contenido */
+.ficha-detalle.juego-card::before,
+.ficha-detalle.juego-card:hover::before {
+    display: none !important;
+}
